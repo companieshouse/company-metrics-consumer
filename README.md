@@ -76,3 +76,6 @@ Application specific attributes | Value                                | Descrip
 ### Useful Links
 - [ECS service config dev repository](https://github.com/companieshouse/ecs-service-configs-dev)
 - [ECS service config production repository](https://github.com/companieshouse/ecs-service-configs-production)
+
+### Dual Deployment - Kafka 4 Upgrade
+This service is dual deployed as part of the Kafka 4 upgrade.
