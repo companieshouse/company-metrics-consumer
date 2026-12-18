@@ -4,6 +4,7 @@ locals {
   name_prefix                = "${local.stack_name}-${var.environment}"
   global_prefix              = "global-${var.environment}"
   service_name               = "company-metrics-consumer"
+  service_name_old_kafka     = "company-metrics-consumer-old-kafka"
   container_port             = "8080"
   docker_repo                = "company-metrics-consumer"
   kms_alias                  = "alias/${var.aws_profile}/environment-services-kms"
@@ -12,6 +13,7 @@ locals {
   vpc_name                   = local.stack_secrets["vpc_name"]
   s3_config_bucket           = data.vault_generic_secret.shared_s3.data["config_bucket_name"]
   app_environment_filename   = "company-metrics-consumer.env"
+  app_environment_filename_old_kafka = "company-metrics-consumer-old-kafka.env"
   use_set_environment_files  = var.use_set_environment_files
   application_subnet_ids     = data.aws_subnets.application.ids
   application_subnet_pattern = local.stack_secrets["application_subnet_pattern"]
@@ -45,8 +47,12 @@ locals {
     trimprefix(sec.name, "/${local.service_name}-${var.environment}/") => sec.arn
   }
 
+  service_secret_env_names = {
+    KAFKA4_STREAMING_BROKER_PASSWORD = "KAFKA_BROKER_PASSWORD"
+  }
+
   service_secret_list = flatten([for key, value in local.service_secrets_arn_map :
-    { "name" = upper(key), "valueFrom" = value }
+    { "name" = lookup(local.service_secret_env_names, upper(key), upper(key)), "valueFrom" = value }
   ])
 
   ssm_service_version_map = [

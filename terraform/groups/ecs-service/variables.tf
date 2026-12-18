@@ -115,3 +115,19 @@ variable "company_metrics_consumer_version" {
   type        = string
   description = "The version of the ccompany-metrics-consumer container to run."
 }
+
+# ------------------------------------------------------------------------------
+# Dual Deployment
+# ------------------------------------------------------------------------------
+
+variable "create_old_kafka_service" {
+  type        = bool
+  description = "Whether to create the old Kafka ECS service alongside the upgraded one."
+  default     = false
+}
+
+variable "company_metrics_consumer_old_kafka_version" {
+  type        = string
+  description = "The specific release tag for the old Kafka version of the container. Required when create_old_kafka_service is true."
+  default     = ""
+}
